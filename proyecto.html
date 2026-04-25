@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Student Voice 107</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: Arial;
+    background-image: url(Fondo.jpeg);
+    background-repeat:no-repeat ;
+    background-position:center ;
+}
+
+.header {
+    width: 100%;
+    background: #007bff;
+    color: white;
+    padding: 10px 15px;
+    position: relative;
+}
+
+.header-content {
+    display: flex;
+    align-items: center;
+}
+
+.logo-header {
+    width: 70px;
+    margin-right: 10px;
+}
+
+.titulo-header {
+    font-weight: bold;
+    font-size: 18px;
+}
+
+.linea {
+    width: 2px;
+    height: 35px;
+    background: white;
+    margin: 0 10px;
+}
+
+.slogan-header {
+    font-size: 14px;
+}
+
+.menu-icon {
+    position: absolute;
+    right: 15px;
+    top: 10px;
+    font-size: 26px;
+    cursor: pointer;
+}
+
+
+.menu-desplegable {
+    display: none;
+    position: absolute;
+    top: 50px;
+    right: 10px;
+    background: #222;
+    color: white;
+    width: 220px;
+    border-radius: 10px;
+    z-index: 1000;
+}
+
+.menu-desplegable p {
+    padding: 10px;
+    border-bottom: 1px solid gray;
+    cursor: pointer;
+}
+
+.menu-desplegable p:hover {
+    background: #444;
+}
+
+
+.container {
+    max-width: 400px;
+    margin: auto;
+    padding: 20px;
+}
+
+
+.menu button {
+    width: 100%;
+    padding: 15px;
+    margin: 10px 0;
+    font-size: 18px;
+    border-radius: 12px;
+    border: none;
+    background: #87cefa;
+}
+
+.formulario {
+    display: none;
+    background: white;
+    padding: 15px;
+    border-radius: 10px;
+}
+
+input, select, textarea {
+    width: 100%;
+    padding: 10px;
+    margin: 8px 0;
+}
+
+button.enviar { background: green; color: white; }
+button.volver { background: gray; color: white; }
+
+.mensaje {
+    display: none;
+    background: #d4edda;
+    padding: 10px;
+    border-radius: 10px;
+}
+
+.advertencia {
+    background: #fff3cd;
+    color: #856404;
+    padding: 10px;
+    border-radius: 8px;
+    font-size: 11px;
+}
+
+.seccion {
+    display: none;
+    background: white;
+    padding: 20px;
+    margin: 20px;
+    border-radius: 10px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="header">
+    <div class="header-content">
+        <img src="logo.jpeg.JPEG" class="logo-header">
+        <div class="titulo-header">Student Voice 107</div>
+        <div class="linea"></div>
+        <div class="slogan-header">Tu voz impulsa el cambio</div>
+    </div>
+
+    <div class="menu-icon" onclick="toggleMenu()">☰</div>
+
+    <div id="menuDrop" class="menu-desplegable">
+        <p onclick="mostrarSeccion('seguridad')">Seguridad</p>
+        <p onclick="mostrarSeccion('valores')">Valores</p>
+        <p onclick="mostrarSeccion('mision')">Misión</p>
+        <p onclick="mostrarSeccion('vision')">Visión</p>
+        <p onclick="mostrarSeccion('objetivo')">Objetivo</p>
+        <p onclick="volverInicio()">⬅ Volver al inicio</p>
+    </div>
+</div>
+
+<div class="container">
+
+    <div class="menu" id="menu">
+        <button onclick="abrirFormulario('Queja')">Queja</button>
+        <button onclick="abrirFormulario('Sugerencia')">Sugerencia</button>
+    </div>
+
+    <div class="formulario" id="formulario">
+        <h2 id="titulo"></h2>
+
+        <input type="text" id="nombre" placeholder="Nombre">
+        <input type="text" id="grupo" placeholder="Grupo">
+
+        <select id="categoria" onchange="cargarProblemas()">
+            <option value="">Categoría</option>
+            <option value="maestros">Maestros</option>
+            <option value="instalaciones">Instalaciones</option>
+            <option value="companeros">Compañeros</option>
+        </select>
+
+        
+        <select id="maestro" style="display:none;">
+            <option value="">Selecciona maestro</option>
+            <option>Jimenez Jarquin Jesus Gerardo</option>
+            <option>Arellano Justo Jorge Justo</option>
+            <option>Ortega Aguilar Ma. Paulina</option>
+            <option>Corona Solis Raul</option>
+            <option>Castillo Vargas Julio Agustin</option>
+            <option>Gomez Cruz Juan David</option>
+            <option>Martinez Jimenez Alejandra</option>
+            <option>Herrera Flores Juana Angelica</option>
+            <option>Hernandez Mariano Cristina</option>
+            <option>Muñoz Morales Ivvone</option>
+            <option>Castro Uribe Martha Claudia</option>
+            <option>Rodriguez Estrada Ana Karen</option>
+            <option>Hernandez Espitia Elvia Maria</option>
+            <option>Titla Berrocal Luis Angel</option>
+            <option>Ramirez Quintero Ricardo</option>
+            <option>Barrera Nolasco Abad</option>
+            <option>Ruiz Ramirez Homero</option>
+            <option>Flores Suares Diana Guadalupe</option>
+            <option>Mejia Ferreira Ana Lilia</option>
+            <option>Hernandez Araiza Secundino</option>
+            <option>Lopez Hernandez Nicte</option>
+            <option>Velazquez Vargas Guadalupe</option>
+            <option>Espinoza Duran Francisco</option>
+            <option>Roman Rosas Silvia</option>
+            <option>Hernandez Gonzales Noe</option>
+        </select>
+
+        <select id="problema">
+            <option>Problema</option>
+        </select>
+
+        <textarea id="descripcion" placeholder="Describe"></textarea>
+
+        <div class="advertencia">
+Difamar a una persona, es decir, hacer acusaciones falsas que dañen su reputación, puede constituir un delito. 
+        De acuerdo con el Código Penal Federal (artículo 247 sobre falsedad en declaraciones) y las leyes aplicables en cada estado 
+        en materia de calumnia y daño moral, este tipo de conductas puede tener consecuencias legales. 
+        Evita hacer o difundir acusaciones sin pruebas, ya que podrías enfrentar sanciones.        </div>
+
+        <button class="enviar" onclick="enviar()">Enviar</button>
+        <button class="volver" onclick="volver()">Volver</button>
+
+        <div class="mensaje" id="mensaje">Enviado correctamente</div>
+    </div>
+
+</div>
+
+<script>
+let tipoSeleccionado = "";
+
+const problemas = {
+    maestros: ["Falta de respeto","No explica","Llega tarde"],
+    instalaciones: ["Baños","Patio","Cafetería"],
+    companeros: ["Bullying","Robo","Molestias"]
+};
+
+function toggleMenu() {
+    let menu = document.getElementById("menuDrop");
+    menu.style.display = (menu.style.display === "block") ? "none" : "block";
+}
+
+function abrirFormulario(tipo) {
+    tipoSeleccionado = tipo;
+    document.getElementById("menu").style.display = "none";
+    document.getElementById("formulario").style.display = "block";
+    document.getElementById("titulo").innerText = tipo;
+}
+
+function volver() {
+    document.getElementById("menu").style.display = "block";
+    document.getElementById("formulario").style.display = "none";
+}
+
+function cargarProblemas() {
+    let cat = document.getElementById("categoria").value;
+    let select = document.getElementById("problema");
+    let maestroSelect = document.getElementById("maestro");
+
+    select.innerHTML = "<option>Problema</option>";
+    maestroSelect.style.display = (cat === "maestros") ? "block" : "none";
+
+    if (problemas[cat]) {
+        problemas[cat].forEach(p => {
+            let op = document.createElement("option");
+            op.textContent = p;
+            select.appendChild(op);
+        });
+    }
+}
+
+function enviar() {
+    if (!confirm("¿Confirmas que es real?")) return;
+
+    let reporte = {
+        tipo: tipoSeleccionado,
+        nombre: document.getElementById("nombre").value,
+        grupo: document.getElementById("grupo").value,
+        categoria: document.getElementById("categoria").value,
+        problema: document.getElementById("problema").value,
+        maestro: document.getElementById("maestro").value,
+        descripcion: document.getElementById("descripcion").value,
+        fecha: new Date().toLocaleString()
+    };
+
+    let reportes = JSON.parse(localStorage.getItem("reportes")) || [];
+    reportes.push(reporte);
+    localStorage.setItem("reportes", JSON.stringify(reportes));
+
+    document.getElementById("mensaje").style.display = "block";
+}
+</script>
+
+</body>
+</html>
